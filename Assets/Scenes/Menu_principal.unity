@@ -202,16 +202,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 429097787}
-        m_TargetAssemblyTypeName: MenuDePausa, Assembly-CSharp
-        m_MethodName: reanudar
-        m_Mode: 1
+      - m_Target: {fileID: 1072167851}
+        m_TargetAssemblyTypeName: CambioDeEscena, Assembly-CSharp
+        m_MethodName: CambiarEscenaPorNombre
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Menu_principal
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &35331994
@@ -379,6 +379,50 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &135958715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 135958717}
+  - component: {fileID: 135958716}
+  m_Layer: 0
+  m_Name: Controlador de salir
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &135958716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135958715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7929fedbf48b2354da525edf81aa9f49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Salir
+--- !u!4 &135958717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135958715}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 637.5843, y: -0.00001, z: 1105.3114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &167322131
 GameObject:
   m_ObjectHideFlags: 0
@@ -390,7 +434,6 @@ GameObject:
   - component: {fileID: 167322132}
   - component: {fileID: 167322134}
   - component: {fileID: 167322133}
-  - component: {fileID: 167322135}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -455,20 +498,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 167322131}
   m_CullTransparentMesh: 1
---- !u!114 &167322135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 167322131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2f0abc06e1b9b640b563af831225dd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuDePausa
-  menuPausa: {fileID: 167322131}
-  juegoPausado: 0
 --- !u!1 &180921119
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,7 +510,6 @@ GameObject:
   - component: {fileID: 180921123}
   - component: {fileID: 180921122}
   - component: {fileID: 180921121}
-  - component: {fileID: 180921124}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -553,17 +581,17 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 429097787}
-        m_TargetAssemblyTypeName: MenuDePausa, Assembly-CSharp
-        m_MethodName: pausar
-        m_Mode: 1
+      - m_Target: {fileID: 429097783}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &180921122
 MonoBehaviour:
@@ -603,20 +631,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180921119}
   m_CullTransparentMesh: 1
---- !u!114 &180921124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180921119}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2f0abc06e1b9b640b563af831225dd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuDePausa
-  menuPausa: {fileID: 180921119}
-  juegoPausado: 0
 --- !u!1 &246498139
 GameObject:
   m_ObjectHideFlags: 0
@@ -902,7 +916,6 @@ GameObject:
   - component: {fileID: 429097784}
   - component: {fileID: 429097786}
   - component: {fileID: 429097785}
-  - component: {fileID: 429097787}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -970,20 +983,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 429097783}
   m_CullTransparentMesh: 1
---- !u!114 &429097787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 429097783}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2f0abc06e1b9b640b563af831225dd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuDePausa
-  menuPausa: {fileID: 429097783}
-  juegoPausado: 0
 --- !u!1 &509869192
 GameObject:
   m_ObjectHideFlags: 0
@@ -2384,7 +2383,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2125518111}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 135958716}
+        m_TargetAssemblyTypeName: Salir, Assembly-CSharp
+        m_MethodName: SalirDelJuego
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2125518111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2432,3 +2443,4 @@ SceneRoots:
   - {fileID: 624731095}
   - {fileID: 544643378}
   - {fileID: 1072167852}
+  - {fileID: 135958717}
