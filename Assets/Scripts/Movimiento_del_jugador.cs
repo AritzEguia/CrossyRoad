@@ -26,14 +26,15 @@ public class PlayerMovement : MonoBehaviour
     {
         Player = GameObject.FindWithTag("Player");
     }
-    private void Update()
+    public void Update()
     {
         Vector3 origen = Player.transform.position;
         Vector3 direccion = transform.forward;
 
         Debug.DrawRay(origen, direccion * distanciaRaycast, Color.red);
-    }
 
+    }
+    //Ejecuta el codigo cuando se inicia el juego
     //Ejecuta el codigo cuando se inicia el juego
     void OnEnable()
     {
@@ -41,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
         inputActions.Player.Move.canceled += OnMoveCanceled; //Cuando se suelta
         inputActions.Player.Enable();
     }
+
     //Cuando el jugador muere se para todo
     void OnDisable()
     {
@@ -51,6 +53,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnMovePerformed(InputAction.CallbackContext context)
     {
+        if (MenuDePausa.juegoPausado) return;
+
         moveInput = context.ReadValue<Vector2>();
 
         //Pa que no puedas usar dos teclas a la vez
@@ -125,4 +129,5 @@ public class PlayerMovement : MonoBehaviour
 
         return false;
     }
+
 }

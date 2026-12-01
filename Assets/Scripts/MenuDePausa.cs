@@ -4,10 +4,10 @@ using UnityEngine.SceneManagement;
 public class MenuDePausa : MonoBehaviour
 {
     public GameObject menuPausa;
-    public bool juegoPausado = false;
+    public static bool juegoPausado = false;
     void Start()
     {
-        Time.timeScale = 1f;
+        reanudar();
     }
     void Update()
     {
