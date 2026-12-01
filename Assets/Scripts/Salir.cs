@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class Salir : MonoBehaviour
 {
-    void Start()
+    public void SalirDelJuego()
     {
-        
-    }
-    void Update()
-    {
-        
+        Application.Quit();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 }
