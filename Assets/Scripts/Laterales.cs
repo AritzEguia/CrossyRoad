@@ -5,6 +5,7 @@ public class Laterales : MonoBehaviour
     public GameObject playerPosition;
     public GameObject m1;
     public GameObject m2;
+    public GameObject fondo;
     public float velocity;
     public float distancia = 6.5f;
 
@@ -23,6 +24,7 @@ public class Laterales : MonoBehaviour
 
             m1.transform.position = posPlayer + Vector3.left * distancia;
             m2.transform.position = posPlayer + Vector3.right * distancia;
+            fondo.transform.position = posPlayer + Vector3.down;
 
             Detector d1 = m1.AddComponent<Detector>();
             d1.padre = this;

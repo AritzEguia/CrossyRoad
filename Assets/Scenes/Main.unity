@@ -1249,7 +1249,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuDePausa
   menuPausa: {fileID: 680425878}
-  juegoPausado: 0
 --- !u!114 &680425883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1621,7 +1620,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuDePausa
   menuPausa: {fileID: 680425878}
-  juegoPausado: 0
 --- !u!4 &1413196993
 Transform:
   m_ObjectHideFlags: 0
@@ -1992,6 +1990,7 @@ MonoBehaviour:
   playerPosition: {fileID: 966486198167843345, guid: 007efd2dacfe3ad468abd7362b8eb3a6, type: 3}
   m1: {fileID: 796139847}
   m2: {fileID: 1751814233}
+  fondo: {fileID: 4467841719841204756, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
   velocity: 1.5
   distancia: 7.5
 --- !u!4 &1853754261
@@ -2009,6 +2008,7 @@ Transform:
   m_Children:
   - {fileID: 1751814235}
   - {fileID: 796139849}
+  - {fileID: 1946385036}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1861373521
@@ -2497,6 +2497,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1907467153}
   m_CullTransparentMesh: 1
+--- !u!4 &1946385036 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+  m_PrefabInstance: {fileID: 2142289658}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2110326908
 GameObject:
   m_ObjectHideFlags: 0
@@ -2634,6 +2639,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110326908}
   m_CullTransparentMesh: 1
+--- !u!1001 &2142289658
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1853754261}
+    m_Modifications:
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -30.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 15.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2396914769619855028, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467841719841204756, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
+      propertyPath: m_Name
+      value: Fondo
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ee89123d6e8e8be4ebdeae783512cd3b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
