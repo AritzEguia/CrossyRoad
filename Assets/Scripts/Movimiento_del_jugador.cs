@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -8,12 +9,16 @@ public class PlayerMovement : MonoBehaviour
     private bool isMoving;
     private Transform barcoActual;
     private Transform padreOriginal;
-    public float distanciaRaycast;
     private GameObject Player;
 
     [SerializeField] private float moveDistance = 1f; // Distancia de cada salto
+    public float duracion = 0.5f;
+    public float distanciaDeteccion = 2f;
+    public LayerMask capaCuadrados;
     [SerializeField] private LayerMask CapasObstaculos = ~0; // Capas que bloquean (por defecto todas)
     [SerializeField][Range(0.1f, 1f)] private float TamañoCollider = 0.9f; // Reduce un poco la caja para no chocar con suelo/paredes pegadas
+    public Vector3 centroCuadradoSiguiente;
+    public bool cuadradoDetectado;
 
     private Collider playerCollider;
 
@@ -28,13 +33,9 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Update()
     {
-        Vector3 origen = Player.transform.position;
-        Vector3 direccion = transform.forward;
-
-        Debug.DrawRay(origen, direccion * distanciaRaycast, Color.red);
-
+        Vector3 direccion = transform.up;
+        DetectarYGuardarCentro(direccion);
     }
-    //Ejecuta el codigo cuando se inicia el juego
     //Ejecuta el codigo cuando se inicia el juego
     void OnEnable()
     {
@@ -50,7 +51,20 @@ public class PlayerMovement : MonoBehaviour
         inputActions.Player.Move.canceled -= OnMoveCanceled;
         inputActions.Player.Disable();
     }
+    public bool DetectarYGuardarCentro(Vector3 direccion)
+    {
+        Vector3 origen = transform.position + new Vector3(0f, 0f, 2f);
+        Debug.DrawRay(origen, direccion * distanciaDeteccion, Color.red);
+        if (Physics.Raycast(origen, direccion.normalized, out RaycastHit hit, distanciaDeteccion, capaCuadrados))
+        {
+            centroCuadradoSiguiente = hit.collider.bounds.center;
+            cuadradoDetectado = true;
+            return true;
+        }
 
+        cuadradoDetectado = false;
+        return false;
+    }
     private void OnMovePerformed(InputAction.CallbackContext context)
     {
         if (MenuDePausa.juegoPausado) return;
@@ -97,12 +111,23 @@ public class PlayerMovement : MonoBehaviour
                 return;
             }
 
+
             // Mueve al jugador en 3D
-            transform.position += targetDirection * moveDistance;
+            StartCoroutine(Animacion(transform.position, transform.position += targetDirection * moveDistance, duracion));
         }
     }
-
-    // Comprueba si en la posicion de destino hay algun collider que no sea trigger
+    private IEnumerator Animacion(Vector3 inicio, Vector3 final, float tiempoTotal)
+    {
+        float tiempoTranscurrido = 0f;
+        Debug.LogError(final);
+        while (tiempoTranscurrido < tiempoTotal)
+        {
+            tiempoTranscurrido += Time.deltaTime;
+            float t = tiempoTranscurrido / tiempoTotal;
+            transform.position = Vector3.Lerp(inicio, final, t);
+            yield return null;
+        }
+    }
     private bool IsBlocked(Vector3 direction)
     {
         Bounds limites = playerCollider != null
