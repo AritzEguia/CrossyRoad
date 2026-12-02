@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2946236660840821396}
   - component: {fileID: 9106412301182774802}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Obstaculo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118,6 +118,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CuboCrossyRoad
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8d0adfd6cb9f18844a5ffbde5bac4029, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: 8d0adfd6cb9f18844a5ffbde5bac4029, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -129,6 +133,10 @@ PrefabInstance:
     - target: {fileID: 1151388028547126963, guid: 8d0adfd6cb9f18844a5ffbde5bac4029, type: 3}
       propertyPath: m_LocalScale.z
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 8d0adfd6cb9f18844a5ffbde5bac4029, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
