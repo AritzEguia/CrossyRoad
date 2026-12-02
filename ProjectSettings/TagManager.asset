@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Barco
   - Musica
+  - Suelo
   layers:
   - Default
   - TransparentFX
