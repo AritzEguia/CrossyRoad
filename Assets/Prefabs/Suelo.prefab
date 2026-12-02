@@ -188,7 +188,7 @@ GameObject:
   - component: {fileID: 7613339030728434909}
   m_Layer: 0
   m_Name: Suelo
-  m_TagString: Untagged
+  m_TagString: Suelo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -284,7 +284,6 @@ MonoBehaviour:
   t3: {fileID: 7693248765101601050}
   t4: {fileID: 1640459811133766148}
   t5: {fileID: 8113196161403962094}
-  speed: 2
 --- !u!1 &3506260734178062731
 GameObject:
   m_ObjectHideFlags: 0
