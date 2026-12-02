@@ -43,5 +43,9 @@ public class Suelo : MonoBehaviour
         {
             Instantiate(obstaculo, new Vector3(t5.transform.position.x, 0.5f, t5.transform.position.z), Quaternion.identity);
         }
+        else if (pos == 7)
+        {
+            Instantiate(obstaculo, new Vector3(t5.transform.position.x, 0.5f, t5.transform.position.z), Quaternion.identity);
+        }
     }
 }
