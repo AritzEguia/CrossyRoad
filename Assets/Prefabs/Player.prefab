@@ -68,12 +68,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa5309648a1fc894e97c815c0fecd138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  distanciaRaycast: 5
   moveDistance: 2
+  duracion: 0.5
+  distanciaDeteccion: 2
+  capaCuadrados:
+    serializedVersion: 2
+    m_Bits: 4294967295
   CapasObstaculos:
     serializedVersion: 2
     m_Bits: 4294967295
   "Tama\xF1oCollider": 0.9
+  centroCuadradoSiguiente: {x: 0, y: 0, z: 0}
+  cuadradoDetectado: 0
 --- !u!54 &2521326725106839929
 Rigidbody:
   m_ObjectHideFlags: 0
