@@ -69,7 +69,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveDistance: 2
-  duracion: 0.5
+  duracion: 0.1
   distanciaDeteccion: 2
   capaCuadrados:
     serializedVersion: 2

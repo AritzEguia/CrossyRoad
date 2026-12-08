@@ -81,7 +81,6 @@ public class PlayerMovement : MonoBehaviour
     private void OnMoveCanceled(InputAction.CallbackContext context)
     {
         moveInput = Vector2.zero;
-        isMoving = false;
     }
 
     private void ProcessMovement()
@@ -127,6 +126,7 @@ public class PlayerMovement : MonoBehaviour
             transform.position = Vector3.Lerp(inicio, final, t);
             yield return null;
         }
+        isMoving = false;
     }
     private bool IsBlocked(Vector3 direction)
     {
