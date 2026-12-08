@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class Alma : MonoBehaviour
 {
+    public AudioSource audioSource;
+
     public string nomEscena;
     void Start()
     {
@@ -17,6 +19,8 @@ public class Alma : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            DontDestroyOnLoad(audioSource.gameObject);
+            audioSource.Play();
             SceneManager.LoadScene(nomEscena);
         }
     }

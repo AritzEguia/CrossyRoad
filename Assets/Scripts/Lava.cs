@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class Lava : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class Lava : MonoBehaviour
     public Transform t2;
     public Queue<GameObject> barcos = new Queue<GameObject>();
     public static bool valorTurno = false;
+    public AudioSource audioSource;
     void Start()
     {
         for (int i = 0; i < 3; i++)
@@ -65,6 +67,8 @@ public class Lava : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            DontDestroyOnLoad(audioSource.gameObject);
+            audioSource.Play();
             Destroy(collision.gameObject);
             GameManager.Instance.Morir("Muerte");
         }
