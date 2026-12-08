@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +13,11 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
+        GameObject objBarra = GameObject.Find("Slider"); // Pon aquí el nombre exacto en la jerarquía
+        if (objBarra != null)
+        {
+            BarraVida = objBarra.GetComponent<Slider>();
+        }
         currentHealth = maxHealth;
         if (BarraVida != null)
         {
@@ -57,6 +63,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if(other.gameObject.CompareTag("ObjetoVida")){
             Curarse(15);
+            Destroy(other.gameObject);
         }
     }
 }

@@ -186,7 +186,6 @@ GameObject:
   - component: {fileID: 1198168684257581599}
   - component: {fileID: -8988162670292298439}
   - component: {fileID: 7613339030728434909}
-  - component: {fileID: 4233813153714834817}
   m_Layer: 0
   m_Name: Suelo
   m_TagString: Suelo
@@ -280,42 +279,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Suelo
   obstaculo: {fileID: 9007660206198791104, guid: 68279ff8a84190f45ab9bdb47ddbf800, type: 3}
+  VidaObjeto: {fileID: 6640965145297053929, guid: 76fcf251da3c69345b399bd3cfe19f21, type: 3}
   t1: {fileID: 5844750304919399438}
   t2: {fileID: 2039082757740016822}
   t3: {fileID: 7693248765101601050}
   t4: {fileID: 1640459811133766148}
   t5: {fileID: 8113196161403962094}
---- !u!114 &4233813153714834817
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2379881720946265027}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa09e45c07bcdbe44a4c37fd5d2dbd44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemSpawner
-  ObjetoVida: {fileID: 6640965145297053929, guid: 76fcf251da3c69345b399bd3cfe19f21, type: 3}
-  player: {fileID: 2422728311216189621, guid: 007efd2dacfe3ad468abd7362b8eb3a6, type: 3}
-  spawnInterval: 4
-  maxAttempts: 10
-  t1: {fileID: 2039082757740016822}
-  t2: {fileID: 2039082757740016822}
-  t3: {fileID: 7693248765101601050}
-  t4: {fileID: 1640459811133766148}
-  t5: {fileID: 8113196161403962094}
-  groundTag: Suelo
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  checkRadius: 0.4
-  minX: -4
-  maxX: 4
-  minSpawnDistanceZ: 5
-  maxSpawnDistanceZ: 15
-  spawnHeightY: 0.5
 --- !u!1 &3506260734178062731
 GameObject:
   m_ObjectHideFlags: 0

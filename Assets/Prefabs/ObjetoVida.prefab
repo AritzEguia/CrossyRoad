@@ -10,14 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 68086127294677478}
   - component: {fileID: 4621322211087314397}
-  - component: {fileID: 9158841741968279357}
   m_Layer: 0
   m_Name: ObjetoVida
-  m_TagString: Untagged
+  m_TagString: ObjetoVida
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &68086127294677478
 Transform:
   m_ObjectHideFlags: 0
@@ -57,19 +56,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &9158841741968279357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6640965145297053929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c9c85ad8ef0a2041a7b41cfc825c4dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjetoVida
-  healAmount: 25
 --- !u!1001 &7313887250799189629
 PrefabInstance:
   m_ObjectHideFlags: 0
