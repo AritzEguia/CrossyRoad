@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField][Range(0.1f, 1f)] private float TamañoCollider = 0.9f; // Reduce un poco la caja para no chocar con suelo/paredes pegadas
     public Vector3 centroCuadradoSiguiente;
     public bool cuadradoDetectado;
+    public AudioSource audioSource;
 
     private Collider playerCollider;
 
@@ -100,6 +101,9 @@ public class PlayerMovement : MonoBehaviour
         if (targetDirection != Vector3.zero)
         {
             isMoving = true;
+
+            DontDestroyOnLoad(audioSource.gameObject);
+            audioSource.Play();
 
             // Rota al jugador (aunque no pueda avanzar, mira hacia donde lo intenta)
             transform.rotation = Quaternion.LookRotation(targetDirection);
