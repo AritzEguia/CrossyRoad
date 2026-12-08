@@ -107,6 +107,7 @@ public class PlayerMovement : MonoBehaviour
             // Si hay un collider SIN trigger en la casilla de destino, no se mueve
             if (IsBlocked(targetDirection))
             {
+                isMoving = false;
                 return;
             }
 

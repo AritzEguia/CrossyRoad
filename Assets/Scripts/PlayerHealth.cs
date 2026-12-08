@@ -53,4 +53,10 @@ public class PlayerHealth : MonoBehaviour
     {
         GameManager.Instance.Morir("Muerte");
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.gameObject.CompareTag("ObjetoVida")){
+            Curarse(15);
+        }
+    }
 }
