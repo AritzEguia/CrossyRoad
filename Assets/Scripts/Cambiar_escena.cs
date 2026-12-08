@@ -12,4 +12,9 @@ public class CambioDeEscena : MonoBehaviour
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(indiceDeLaEscena);
     }
+    public void VolverAJugar()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 }
