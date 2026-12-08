@@ -45,7 +45,7 @@ public class Puntuacion : MonoBehaviour
 
             if (nuevosPuntos > puntuaciónActual)
             {
-                puntuaciónActual = nuevosPuntos;
+                puntuaciónActual = nuevosPuntos / 2;
                 ActualizarTexto();
             }
         }
