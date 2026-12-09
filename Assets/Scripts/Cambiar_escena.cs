@@ -5,6 +5,8 @@ public class CambioDeEscena : MonoBehaviour
 {
     public void CambiarEscenaPorNombre(string Main_EscenePrincipal)
     {
+        Time.timeScale = 1f;
+        ReinicioEstado.ReiniciarTodo();
         UnityEngine.SceneManagement.SceneManager.LoadScene(Main_EscenePrincipal);
     }
 

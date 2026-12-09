@@ -11,6 +11,7 @@ public class Lava : MonoBehaviour
     public Transform t1;
     public Transform t2;
     public Queue<GameObject> barcos = new Queue<GameObject>();
+    private List<GameObject> todosLosBarcos = new List<GameObject>();
     public static bool valorTurno = false;
     public AudioSource audioSource;
     void Start()
@@ -19,6 +20,7 @@ public class Lava : MonoBehaviour
         {
             GameObject g = Instantiate(barco);
             g.SetActive(false);
+            todosLosBarcos.Add(g);
             barcos.Enqueue(g);
         }
         valorTurno = !valorTurno;
@@ -69,8 +71,16 @@ public class Lava : MonoBehaviour
         {
             DontDestroyOnLoad(audioSource.gameObject);
             audioSource.Play();
-            Destroy(collision.gameObject);
             GameManager.Instance.Morir("Muerte");
+        }
+    }
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+
+        foreach (GameObject barco in todosLosBarcos)
+        {
+            barco.SetActive(false);
         }
     }
 }

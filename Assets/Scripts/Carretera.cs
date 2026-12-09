@@ -8,6 +8,7 @@ public class Carretera : MonoBehaviour
     public Transform t1;
     public Transform t2;
     public Queue<GameObject> coches = new Queue<GameObject>();
+    private List<GameObject> todosLosCoches = new List<GameObject>();
 
     void Start()
     {
@@ -15,6 +16,7 @@ public class Carretera : MonoBehaviour
         {
             GameObject g = Instantiate(coche);
             g.SetActive(false);
+            todosLosCoches.Add(g);
             coches.Enqueue(g);
         }
         StartCoroutine(GenerarCochesEnCola());
@@ -60,5 +62,14 @@ public class Carretera : MonoBehaviour
         cocheInstancia.SetActive(false);
         coches.Enqueue(cocheInstancia);
     }
-    
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+
+        foreach (GameObject coche in todosLosCoches)
+        {
+            coche.SetActive(false);
+        }
+    }
+
 }

@@ -13,24 +13,25 @@ public class GameManager : MonoBehaviour
     
     Vector3 posicionInicio = new Vector3( 0f, 1, 6f);
     Quaternion rotacionInicial = Quaternion.identity;
+
+    private GameObject jugadorInstanciado;
     void Awake()
     {
         if (Instance == null) Instance = this;
-        else Destroy(Player);
+        else Destroy(gameObject);
     }
     void Start()
     {
-        Instantiate(Player, posicionInicio, rotacionInicial);
+        jugadorInstanciado = Instantiate(Player, posicionInicio, rotacionInicial);
     }
-
-    void Update()
-    {
-        
-    }
-
     public void Morir(string NomEscena)
     {
-        Destroy(Player);
+        if (jugadorInstanciado != null)
+        {
+            Destroy(jugadorInstanciado);
+            jugadorInstanciado = null;
+        }
+
         SceneManager.LoadScene(NomEscena);
     }
 
